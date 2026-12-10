@@ -12,6 +12,16 @@ const getexpensesDataFromJson = () => {
 const setExpensesDatatoJson = (data) => {
   fs.writeFileSync("expenses.json", JSON.stringify(data, null, 2));
 };
+app.get("/expenses", (req, res) => {
+  const expensData = getexpensesDataFromJson();
+  res.json(expensData);
+});
+app.get("/expenses/:id", (req, res) => {
+  const findId = Number(req.params.id);
+  const expensData = getexpensesDataFromJson();
+  const foundExpenseData = expensData.find((expen) => expen.id === findId);
+  res.json(foundExpenseData);
+});
 app.post("/expenses", (req, res) => {
   const newExpenses = req.body;
   const expensData = getexpensesDataFromJson();
@@ -30,9 +40,9 @@ app.put("/expenses/:id", (req, res) => {
 
   const data = req.body;
 
-  let expensData = getexpensesDataFromJson();
+  const expensData = getexpensesDataFromJson();
 
-  expensData = expensData.map((expen) => {
+  const remaingData = expensData.map((expen) => {
     if (expen.id === findId) {
       return { ...expen, ...data };
     } else {
@@ -40,16 +50,16 @@ app.put("/expenses/:id", (req, res) => {
     }
   });
 
-  setExpensesDatatoJson(expensData);
+  setExpensesDatatoJson(remaingData);
 
-  return res.json(expensData);
+  return res.json(remaingData);
 });
 app.delete("/expenses/:id", (req, res) => {
   const deleteId = Number(req.params.id);
-  let expensData = getexpensesDataFromJson();
-  expensData = expensData.filter((expen) => expen.id !== deleteId);
-  setExpensesDatatoJson(expensData);
-  return res.json(expensData);
+  const expensData = getexpensesDataFromJson();
+  const remaingData = expensData.filter((expen) => expen.id !== deleteId);
+  setExpensesDatatoJson(remaingData);
+  return res.json(remaingData);
 });
 app.listen(PORT, (error) => {
   if (error) throw error;
