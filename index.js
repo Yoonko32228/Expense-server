@@ -20,7 +20,11 @@ app.get("/expenses/:id", (req, res) => {
   const findId = Number(req.params.id);
   const expensData = getexpensesDataFromJson();
   const foundExpenseData = expensData.find((expen) => expen.id === findId);
-  res.json(foundExpenseData);
+  if (foundExpenseData) {
+    res.json(foundExpenseData);
+  } else {
+    res.status(404).send("Iim zarlaga oldsongui !!");
+  }
 });
 app.post("/expenses", (req, res) => {
   const newExpenses = req.body;
