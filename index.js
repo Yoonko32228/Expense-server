@@ -5,7 +5,11 @@ import cors from "cors";
 const app = express();
 const PORT = 4000;
 app.use(express.json());
-app.use(cors());
+app.use(
+  cors({
+    origin: "https://expense-web-kappa.vercel.app",
+  }),
+);
 const getexpensesDataFromJson = () => {
   const rawData = fs.readFileSync("expenses.json", "utf-8");
   return JSON.parse(rawData);
