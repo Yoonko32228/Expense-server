@@ -1,15 +1,15 @@
 [
   {
     "id": 1,
-    "title": "Бууз",
-    "amount": 9000,
-    "category": "food"
+    "title": "Бууз2",
+    "amount": "20000",
+    "category": "fun"
   },
   {
     "id": 2,
-    "title": "Автобус",
-    "amount": 1000,
-    "category": "transport"
+    "title": "Автобус dsafasf",
+    "amount": "40000",
+    "category": "school"
   },
   {
     "id": 3,
@@ -34,5 +34,23 @@
     "title": "Хуушуур",
     "amount": 7000,
     "category": "food"
+  },
+  {
+    "id": 7,
+    "title": "pc togloh",
+    "amount": "20000",
+    "category": "fun"
+  },
+  {
+    "id": 8,
+    "title": "yal",
+    "amount": "2000",
+    "category": "food"
+  },
+  {
+    "id": 9,
+    "title": "site",
+    "amount": "499979",
+    "category": "school"
   }
 ]

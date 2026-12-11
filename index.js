@@ -1,10 +1,11 @@
 import { error, log } from "console";
 import express from "express";
 import fs from "fs";
+import cors from "cors";
 const app = express();
 const PORT = 4000;
 app.use(express.json());
-
+app.use(cors());
 const getexpensesDataFromJson = () => {
   const rawData = fs.readFileSync("expenses.json", "utf-8");
   return JSON.parse(rawData);
